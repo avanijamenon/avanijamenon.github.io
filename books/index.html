@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Books — Avanija Menon</title>
+  <meta name="description" content="What I've read, what I'm reading, and what's next.">
+  <meta name="color-scheme" content="dark">
+  <link rel="preload" href="../assets/fonts/aurelia.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+  <nav class="nav">
+    <a href="../#top" class="nav-logo">am<span class="blink">_</span></a>
+    <div class="tabs" role="navigation" aria-label="Sections">
+      <a class="tab" href="../#experience">Experience</a>
+      <a class="tab" href="../#projects">Projects</a>
+      <a class="tab" href="../#education">Education</a>
+      <a class="tab" href="../#other">Other</a>
+      <a class="tab is-active" href="./" aria-current="page">Books</a>
+    </div>
+    <a class="nav-ext" href="https://www.linkedin.com/in/avanija-menon/" target="_blank" rel="noopener">LinkedIn ↗</a>
+  </nav>
+
+  <header class="masthead">
+    <p class="eyebrow">a reading log</p>
+    <h1>my little library</h1>
+    <p class="stats" id="stats"></p>
+  </header>
+
+  <nav class="toolbar" aria-label="Filters">
+    <div class="chips" id="genreChips" role="tablist" aria-label="Genre"></div>
+    <div class="toolbar-right">
+      <label class="sort">
+        <span>sort</span>
+        <select id="sortSelect">
+          <option value="genre">by genre</option>
+          <option value="title">by title</option>
+          <option value="author">by author</option>
+          <option value="color">by color</option>
+        </select>
+      </label>
+      <button class="btn primary edit-only" id="addBtn" type="button">+ add a book</button>
+    </div>
+  </nav>
+
+  <div id="notice" class="notice" hidden></div>
+  <main id="shelves"></main>
+
+  <footer class="foot">
+    <span>covers from <a href="https://openlibrary.org" target="_blank" rel="noopener">Open Library</a></span>
+    <span class="foot-actions">
+      <button class="link edit-only" id="exportBtn" type="button">export backup</button>
+      <button class="link local-only" id="resetBtn" type="button">reset to sample</button>
+      <span id="authArea" class="remote-only"></span>
+    </span>
+  </footer>
+
+  <dialog id="addDialog" class="dialog">
+    <form method="dialog" class="dialog-head">
+      <h2>Add a book</h2>
+      <button class="icon-btn" value="close" aria-label="Close">×</button>
+    </form>
+    <input id="searchInput" class="search" type="search" placeholder="Search by title, author or ISBN…" autocomplete="off" />
+    <ul id="results" class="results"></ul>
+    <form id="addForm" class="add-form" hidden>
+      <div class="picked" id="picked"></div>
+      <div class="fields">
+        <label>Shelf
+          <select id="shelfInput">
+            <option value="read">Read</option>
+            <option value="reading">Currently reading</option>
+            <option value="tbr" selected>Want to read</option>
+          </select>
+        </label>
+        <label>Genre
+          <input id="genreInput" list="genreList" required />
+          <datalist id="genreList"></datalist>
+        </label>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="btn" id="backBtn">back</button>
+        <button type="submit" class="btn primary">Add to shelf</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="signinDialog" class="dialog small">
+    <form method="dialog" class="dialog-head">
+      <h2>Sign in</h2>
+      <button class="icon-btn" value="close" aria-label="Close">×</button>
+    </form>
+    <form id="signinForm">
+      <p class="hint">Only the owner can edit this shelf. We'll email you a one-time sign-in link.</p>
+      <input id="emailInput" class="search" type="email" placeholder="you@example.com" required autocomplete="email" />
+      <div class="dialog-actions"><span id="signinMsg" class="hint"></span><button type="submit" class="btn primary">Send link</button></div>
+    </form>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
+  <script src="config.js"></script>
+  <script src="books.js"></script>
+  <script src="app.js?v=2"></script>
+</body>
+</html>
