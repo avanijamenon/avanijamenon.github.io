@@ -267,6 +267,8 @@
           <textarea class="note" data-note placeholder="${b.shelf === "tbr" ? "why it's on the list…" : "a few thoughts…"}">${esc(b.note || "")}</textarea>
         </div>
         <div class="side">
+          <label class="label" for="genreEdit">genre</label>
+          <input id="genreEdit" class="genre-edit" data-genre-edit list="genreList" value="${esc(b.genre || "")}" autocomplete="off" placeholder="e.g. Fiction">
           <span class="label">move to</span>
           <div class="seg">${SHELVES.map((s) => `<button type="button" data-move="${s.id}" aria-pressed="${b.shelf === s.id}">${s.title}</button>`).join("")}</div>
           <button type="button" class="btn" data-close>close</button>
@@ -455,6 +457,19 @@
       update(card.dataset.id, { progress: +e.target.value });
     }
     if (e.target.matches("[data-note]")) update(card.dataset.id, { note: e.target.value });
+  });
+
+  // Genre box: saves when you press Enter, pick a suggestion or click away.
+  document.addEventListener("change", (e) => {
+    if (!e.target.matches("[data-genre-edit]") || !canEdit) return;
+    const card = e.target.closest(".detail-card");
+    const genre = e.target.value.trim();
+    const b = books.find((x) => x.id === card.dataset.id);
+    if (!b || !genre || genre === b.genre) { e.target.value = b?.genre || ""; return; }
+    update(b.id, { genre }, true); // re-render moves the book to its new bookend group
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && e.target.matches("[data-genre-edit]")) e.target.blur();
   });
 
   document.addEventListener("keydown", (e) => {
