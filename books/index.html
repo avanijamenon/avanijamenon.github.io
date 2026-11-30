@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <nav class="nav">
@@ -23,27 +23,13 @@
     <a class="nav-ext" href="https://www.linkedin.com/in/avanija-menon/" target="_blank" rel="noopener">LinkedIn ↗</a>
   </nav>
 
-  <header class="masthead">
-    <p class="eyebrow">read · reading · next</p>
-    <h1>Bookshelf</h1>
-    <p class="stats" id="stats"></p>
-  </header>
-
-  <nav class="toolbar" aria-label="Filters">
-    <div class="chips" id="genreChips" role="tablist" aria-label="Genre"></div>
-    <div class="toolbar-right">
-      <label class="sort">
-        <span>sort</span>
-        <select id="sortSelect">
-          <option value="genre">by genre</option>
-          <option value="title">by title</option>
-          <option value="author">by author</option>
-          <option value="color">by color</option>
-        </select>
-      </label>
-      <button class="btn primary edit-only" id="addBtn" type="button">+ add a book</button>
+  <header class="books-head">
+    <div>
+      <h1>Bookshelf</h1>
+      <p class="stats" id="stats"></p>
     </div>
-  </nav>
+    <button class="btn primary edit-only" id="addBtn" type="button">+ add a book</button>
+  </header>
 
   <div id="notice" class="notice" hidden></div>
   <main id="shelves"></main>
@@ -101,6 +87,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
   <script src="config.js"></script>
   <script src="books.js"></script>
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

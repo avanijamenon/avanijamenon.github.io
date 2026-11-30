@@ -157,7 +157,7 @@
       ? `<img src="${esc(url)}" alt="" loading="lazy" draggable="false" onerror="this.remove()">`
       : "";
     return `
-      <button class="book${b.id === openId ? " open" : ""}" data-id="${b.id}" type="button"
+      <button class="book${b.id === openId ? " open" : ""}${b.shelf === "reading" ? " reading" : ""}" data-id="${b.id}" type="button"
         style="--w:${w}px;--h:${h}px;--d:${d}px;--spine:${color};--spine-ink:${inkFor(color)}"
         aria-label="${esc(b.title)} by ${esc(b.author)}" aria-expanded="${b.id === openId}">
         <div class="book-3d">
@@ -175,50 +175,45 @@
       </button>`;
   }
 
+  // One bookcase: read + reading books grouped by genre between bookends,
+  // then everything on the "want to read" pile as its own group at the end.
   function render() {
-    const visible = books.filter((b) => filter === "all" || (b.genre || "Other") === filter);
-    const main = $("#shelves");
-    main.innerHTML = SHELVES.map((s) => {
-      const list = sorted(visible.filter((b) => b.shelf === s.id));
-      let row = "";
-      let lastGenre = null;
-      for (const b of list) {
-        if (sort === "genre" && filter === "all" && b.genre !== lastGenre) {
-          row += `<div class="divider" aria-hidden="true"><span>${esc(b.genre)}</span></div>`;
-          lastGenre = b.genre;
-        }
-        row += bookHTML(b);
-      }
-      if (!list.length) row = `<p class="empty">${loading ? "loading…" : filter === "all" ? "nothing here yet" : `no ${esc(filter.toLowerCase())} on this shelf`}</p>`;
-      return `
-        <section class="shelf" data-shelf="${s.id}">
-          <div class="shelf-head">
-            <h2>${s.title}</h2><span class="kicker">— ${s.kicker}</span>
-            <span class="count">${list.length} ${list.length === 1 ? "book" : "books"}</span>
-          </div>
-          <div class="row-wrap"><div class="row">${row}</div><div class="plank"></div></div>
-          <div class="detail"><div class="inner"></div></div>
-        </section>`;
-    }).join("");
+    const byTitle = (a, b) => a.title.localeCompare(b.title);
+    const bookend = (label, n, cls = "") => `
+      <div class="bookend ${cls}" aria-hidden="true">
+        <div class="post"><span class="bookend-n">${n}</span><span class="bookend-label">${esc(label)}</span></div>
+      </div>`;
+    const groups = new Map();
+    for (const b of books.filter((x) => x.shelf !== "tbr")) {
+      const g = b.genre || "Other";
+      if (!groups.has(g)) groups.set(g, []);
+      groups.get(g).push(b);
+    }
+    let html = "";
+    for (const g of [...groups.keys()].sort((a, b) => a.localeCompare(b))) {
+      const list = groups.get(g).sort(byTitle);
+      html += bookend(g, list.length) + list.map(bookHTML).join("");
+    }
+    const tbr = books.filter((b) => b.shelf === "tbr").sort(byTitle);
+    if (tbr.length) html += bookend("Want to read", tbr.length, "tbr") + tbr.map(bookHTML).join("");
+    if (!books.length) html = `<p class="empty">${loading ? "loading…" : "nothing on the shelf yet"}</p>`;
 
-    renderChips();
+    $("#shelves").innerHTML = `
+      <div class="bookcase"><div class="case-inner">${html}</div></div>
+      <div class="detail" id="detail"><div class="inner"></div></div>`;
+    $("#genreList").innerHTML = genres().map((g) => `<option value="${esc(g)}">`).join("");
     renderStats();
     if (openId) showDetail(openId, false);
   }
 
-  function renderChips() {
-    const all = genres();
-    if (filter !== "all" && !all.includes(filter)) filter = "all";
-    const count = (g) => books.filter((b) => (b.genre || "Other") === g).length;
-    $("#genreChips").innerHTML = [["all", "All", books.length], ...all.map((g) => [g, g, count(g)])]
-      .map(([v, label, n]) => `<button class="chip" role="tab" data-genre="${esc(v)}" aria-selected="${v === filter}">${esc(label)}<span class="n">${n}</span></button>`)
-      .join("");
-    $("#genreList").innerHTML = all.map((g) => `<option value="${esc(g)}">`).join("");
-  }
-
   function renderStats() {
+    if (loading) { $("#stats").textContent = "pulling books off the shelf…"; return; }
     const c = (id) => books.filter((b) => b.shelf === id).length;
-    $("#stats").textContent = loading ? "pulling books off the shelf…" : `${c("read")} read · ${c("reading")} reading · ${c("tbr")} to go`;
+    const pages = books.filter((b) => b.shelf === "read").reduce((n, b) => n + (b.pages || 0), 0);
+    const parts = [`${c("read")} ${c("read") === 1 ? "book" : "books"} read`];
+    if (pages) parts.push(`about ${(Math.round(pages / 100) * 100).toLocaleString("en-GB")} pages`);
+    parts.push(`${c("reading")} reading`, `${c("tbr")} to read`);
+    $("#stats").textContent = parts.join(" · ");
   }
 
   // ── open / detail ───────────────────────────────────
@@ -240,9 +235,8 @@
   function showDetail(id, animate) {
     const b = books.find((x) => x.id === id);
     if (!b) { openId = null; return; }
-    const section = document.querySelector(`.shelf[data-shelf="${b.shelf}"]`);
-    if (!section) return;
-    const detail = $(".detail", section);
+    const detail = $("#detail");
+    if (!detail) return;
     const tags = [b.genre, b.year, b.pages && `${b.pages} pages`].filter(Boolean);
     const stars = [1, 2, 3, 4, 5].map((n) =>
       `<button type="button" data-rate="${n}" class="${(b.rating || 0) >= n ? "on" : ""}" aria-label="${n} star${n > 1 ? "s" : ""}">★</button>`).join("");
@@ -467,7 +461,6 @@
     if (e.key === "Escape" && openId && !$("#addDialog").open) setOpen(openId);
   });
 
-  $("#sortSelect").addEventListener("change", (e) => { sort = e.target.value; render(); });
 
   $("#exportBtn").addEventListener("click", () => {
     const clean = books.map(({ id, lookedUp, colorAuto, colorV, ...b }) => (colorAuto ? (({ color, ...r }) => r)(b) : b));

@@ -393,3 +393,96 @@ body:not(.remote) .remote-only { display: none !important; }
   .tab { flex: 1; text-align: center; padding: 0.45rem 0.5rem; font-size: 0.8rem; }
 }
 @media (prefers-reduced-motion: reduce) { .blink { animation: none; } }
+
+/* ── Bookcase layout (one wooden case, books wrap onto shelves) ── */
+.books-head {
+  max-width: 1100px; margin: 0 auto; padding: 48px clamp(16px, 4vw, 24px) 28px;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.books-head h1 {
+  font-family: var(--serif); font-weight: 500; font-size: clamp(2.5rem, 6vw, 3.75rem);
+  letter-spacing: -0.02em; line-height: 1.1; margin: 0;
+}
+.books-head .stats { margin: 12px 0 0; }
+main { padding-top: 0; }
+
+.bookcase {
+  --row: 296px;      /* one shelf: tallest book + headroom + plank */
+  --plank: 16px;
+  max-width: 1100px; margin: 0 auto;
+  padding: 16px 16px 12px;
+  background: linear-gradient(90deg, #3d2a1c, #5a3f2b 8%, #634631 50%, #5a3f2b 92%, #3d2a1c);
+  border-radius: 6px 6px 3px 3px;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.case-inner {
+  display: flex; flex-wrap: wrap; align-items: flex-end;
+  column-gap: 3px; row-gap: 0;
+  padding: 0 16px;
+  perspective: 1800px;
+  /* shelves repeat every row; the back panel is darker towards the edges */
+  background:
+    repeating-linear-gradient(180deg,
+      transparent 0, transparent calc(var(--row) - var(--plank) - 6px),
+      rgba(0, 0, 0, 0.35) calc(var(--row) - var(--plank) - 6px), transparent calc(var(--row) - var(--plank)),
+      #8a6647 calc(var(--row) - var(--plank)), #6e4f36 calc(var(--row) - var(--plank) + 4px),
+      #573e2b calc(var(--row) - 2px), #3a2a1d var(--row)),
+    linear-gradient(90deg, #17110d, #261d17 12%, #2b211a 50%, #261d17 88%, #17110d);
+}
+.case-inner .empty { height: var(--row); display: flex; align-items: center; margin: 0 auto; color: #a89a88; }
+
+/* each book / bookend takes exactly one shelf height, sitting on the plank */
+.case-inner .book { height: var(--row); padding-bottom: var(--plank); }
+.case-inner .book-3d { bottom: var(--plank); }
+.case-inner .book::after { bottom: calc(var(--plank) - 3px); }
+.case-inner .book.open { margin: 0 14px; }
+
+/* reading: a bookmark ribbon peeking out of the top */
+.book.reading::before {
+  content: ""; position: absolute; z-index: 2;
+  left: calc(50% - 5px); bottom: calc(var(--plank) + var(--h) - 4px);
+  width: 10px; height: 20px; background: var(--accent);
+  border-radius: 1px 1px 0 0;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  transition: transform .6s cubic-bezier(.2,.8,.2,1);
+}
+.book.reading:hover::before { transform: translateY(-14px); }
+.book.reading.open::before { transform: translateY(-10px); }
+
+/* genre bookends: brass posts with a count and the genre name */
+.bookend {
+  flex: 0 0 auto; height: var(--row); padding-bottom: var(--plank);
+  display: flex; align-items: flex-end; margin: 0 7px;
+}
+.bookend .post {
+  width: 26px; height: 168px; border-radius: 13px 13px 3px 3px;
+  background: linear-gradient(90deg, #7a5a28, #d9b46a 35%, #f0d79a 48%, #c19a52 70%, #7d5c2a);
+  box-shadow: 2px 0 6px rgba(0, 0, 0, 0.45);
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  padding: 5px 0 12px;
+}
+.bookend-n {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: #1d1712; color: #f0d79a;
+  font: 600 10px/18px var(--mono); text-align: center;
+}
+.bookend-label {
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  font: 600 9px var(--mono); letter-spacing: 0.16em; text-transform: uppercase;
+  color: #3a2810; white-space: nowrap; max-height: 128px; overflow: hidden; text-overflow: ellipsis;
+}
+.bookend.tbr .post { background: linear-gradient(90deg, #4c5566, #aab4c6 35%, #d4dbe6 48%, #8f9aae 70%, #4c5566); }
+.bookend.tbr .bookend-n { color: #d4dbe6; }
+.bookend.tbr .bookend-label { color: #1f2530; }
+
+/* caption / details under the case */
+#shelves .detail { max-width: 1100px; margin: 0 auto; }
+#shelves .detail-card { padding: 24px 4px 8px; }
+
+@media (max-width: 720px) {
+  .bookcase { --row: 280px; padding: 10px 10px 8px; border-radius: 4px; }
+  .case-inner { padding: 0 8px; }
+  .bookend { margin: 0 4px; }
+  .bookend .post { width: 22px; height: 150px; }
+  .books-head { padding-top: 32px; }
+}
