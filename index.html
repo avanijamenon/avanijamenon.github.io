@@ -10,178 +10,73 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- ASCII art backdrop: one fixed layer per piece, crossfaded as you scroll -->
+  <!-- ASCII art backdrop -->
   <div class="backdrop" aria-hidden="true">
-    <video class="bg-layer is-active" data-bg="hand" src="assets/hand.mp4" poster="assets/hand-poster.jpg" autoplay muted loop playsinline></video>
-    <div class="bg-layer" data-bg="flare" style="background-image: url('assets/flare.jpg')"></div>
-    <div class="bg-layer" data-bg="glow" style="background-image: url('assets/glow.jpg')"></div>
-    <div class="bg-layer" data-bg="sunrise" style="background-image: url('assets/sunrise.jpg')"></div>
+    <video class="bg-layer is-active" src="assets/hand.mp4" poster="assets/hand-poster.jpg" autoplay muted loop playsinline></video>
     <div class="veil"></div>
   </div>
 
   <nav class="nav">
-    <a href="#top" class="nav-logo">am<span class="blink">_</span></a>
-    <div class="tabs" role="navigation" aria-label="Sections">
-      <a class="tab" href="#experience">Experience</a>
-      <a class="tab" href="#projects">Projects</a>
-      <a class="tab" href="#education">Education</a>
-      <a class="tab" href="#other">Other</a>
+    <a href="./" class="nav-logo" aria-label="Home">am<span class="blink">_</span></a>
+    <div class="tabs" role="navigation" aria-label="Pages">
+      <a class="tab" href="projects/">Projects</a>
+      <a class="tab" href="research/">Research</a>
       <a class="tab" href="books/">Books</a>
     </div>
     <a class="nav-ext" href="https://www.linkedin.com/in/avanija-menon/" target="_blank" rel="noopener">LinkedIn ↗</a>
   </nav>
 
-  <header class="hero" id="top" data-bg="hand">
+  <header class="hero" id="top">
     <h1>Avanija<br>Menon</h1>
     <div class="tagline">
       <p>I'm an AI engineer at <a href="https://www.cube.global/" target="_blank" rel="noopener">Cube</a>, where I build LLM-powered software. On the side, I work on creative engineering projects and ML research. Before Cube, I studied astrophysics at <a href="https://www.ucl.ac.uk/" target="_blank" rel="noopener">UCL</a> and then AI at <a href="https://www.imperial.ac.uk/" target="_blank" rel="noopener">Imperial</a>.</p>
       <p>Lately I'm most interested in agents, inference engineering and making large models faster and cheaper to run. Away from the screen, I write, paint and go hiking.</p>
+      <p>Feel free to contact me on <a href="https://www.linkedin.com/in/avanija-menon/" target="_blank" rel="noopener">LinkedIn</a> or by <a href="mailto:avanijamenon@gmail.com">email</a>.</p>
     </div>
     <div class="hero-links">
       <a class="btn" href="https://www.linkedin.com/in/avanija-menon/" target="_blank" rel="noopener">LinkedIn ↗</a>
       <a class="btn ghost" href="https://github.com/avanijamenon" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn ghost" href="mailto:avanijamenon@gmail.com">Email</a>
     </div>
   </header>
 
-  <main>
-    <section id="experience" class="section" data-bg="flare">
-      <h2><span class="num">01</span> Experience</h2>
-      <ol class="timeline">
+  <main class="home-main">
+    <section class="recent" aria-labelledby="recent-h">
+      <h2 id="recent-h">Recent</h2>
+      <ul class="recent-list">
         <li>
-          <div class="when">Jun 2026 — Present</div>
-          <div class="what">
-            <h3>AI Engineer</h3>
-            <p class="org">CUBE · London</p>
-          </div>
+          <span class="kind">Project</span>
+          <a class="what" href="projects/#concord">Concord, a shared base that keeps AI coding sessions from clashing</a>
+          <span class="meta">2026</span>
         </li>
-        <li>
-          <div class="when">Oct 2024 — May 2026</div>
-          <div class="what">
-            <h3>Data &amp; AI Engineer</h3>
-            <p class="org">Shell · London</p>
-          </div>
+        <li id="recent-reading" hidden>
+          <span class="kind">Reading</span>
+          <a class="what" href="books/"></a>
+          <span class="meta"></span>
         </li>
-        <li>
-          <div class="when">Apr 2024 — Sep 2024</div>
-          <div class="what">
-            <h3>Machine Learning Researcher</h3>
-            <p class="org">LSEG (London Stock Exchange Group)</p>
-            <p>MSc thesis collaboration: an automated LLM-based pipeline that builds asset-level databases to assess deforestation impact in high-impact sectors. Accepted at the ACL ClimateNLP Workshop 2025.</p>
-            <div class="links"><a href="https://arxiv.org/abs/2505.05494" target="_blank" rel="noopener">Read the paper on arXiv ↗</a></div>
-          </div>
-        </li>
-        <li>
-          <div class="when">Jan 2024 — Apr 2024</div>
-          <div class="what">
-            <h3>Software Engineering &amp; ML Researcher</h3>
-            <p class="org">PhycoWorks · London</p>
-            <p>Transfer learning for expression prediction performance. Won the Corporate Partnership Programme MSc Group Project Prize.</p>
-          </div>
-        </li>
-        <li>
-          <div class="when">Jun 2023 — Aug 2023</div>
-          <div class="what">
-            <h3>Data Science &amp; ML Summer Analyst</h3>
-            <p class="org">Standard Chartered Bank · Internship</p>
-          </div>
-        </li>
-        <li>
-          <div class="when">Jun 2022 — Sep 2022</div>
-          <div class="what">
-            <h3>Summer Research Intern</h3>
-            <p class="org">UCL · Brian Duff Studentship</p>
-            <p>MARVEL project: rovibrational linelist of formaldehyde H<sub>2</sub><sup>13</sup>CO.</p>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <section id="projects" class="section" data-bg="glow">
-      <h2><span class="num">02</span> Projects</h2>
-
-      <article class="feature">
-        <img src="assets/keepsake.png" alt="Keepsake logo: a smiling peach blob with a sparkle" width="128" height="128">
-        <div>
-          <h3>keepsake</h3>
-          <p>A cosy corner of the internet for collecting moments with people you love. Drop photos into a shared memory box; keepsake picks the good bits and pastes them into an editable, collaborative scrapbook, with an open-source vision model writing grounded captions.</p>
-          <div class="links">
-            <a href="https://keepsake-ava-menon.vercel.app" target="_blank" rel="noopener">Live site ↗</a>
-            <a href="https://github.com/avanijamenon/keepsake" target="_blank" rel="noopener">Code ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <div class="cards">
-        <a class="card" href="https://github.com/avanijamenon/Automated-LLM-pipeline-for-asset-level-database-creation" target="_blank" rel="noopener">
-          <h3>Automated LLM pipeline for asset-level databases</h3>
-          <p>Extracts, cleans and validates asset-level environmental data from SEC EDGAR filings. IRZ-CoT prompting lifts F1 by 11.9%; Retrieval-Augmented Validation raises coverage by 12.5%.</p>
-        </a>
-        <a class="card" href="https://github.com/avanijamenon/Neutrino-Event-Classification-with-ML" target="_blank" rel="noopener">
-          <h3>Neutrino event classification</h3>
-          <p>A multi-view CNN classifying neutrino events in a NOvA-like long-baseline oscillation experiment. 0.85 accuracy on events, 0.894 on flavour.</p>
-        </a>
-      </div>
-    </section>
-
-    <section id="education" class="section" data-bg="sunrise">
-      <h2><span class="num">03</span> Education</h2>
-      <div class="cards">
-        <article class="card">
-          <div class="when">Sep 2023 — Sep 2024</div>
-          <h3>Imperial College London</h3>
-          <p class="org">MSc, Artificial Intelligence</p>
-          <p><strong>Award:</strong> Corporate Partnership Programme MSc Group Project Prize</p>
-        </article>
-        <article class="card">
-          <div class="when">Sep 2020 — Jun 2023</div>
-          <h3>UCL</h3>
-          <p class="org">BSc, Astrophysics · First Class Honours</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="other" class="section" data-bg="sunrise">
-      <h2><span class="num">04</span> Other</h2>
-      <div class="cards">
-        <article class="card">
-          <div class="when">2025</div>
-          <h3>Publication</h3>
-          <p>An Automated LLM-based Pipeline for Asset-Level Database Creation to Assess Deforestation Impact. ACL ClimateNLP Workshop 2025.</p>
-          <div class="links"><a href="https://arxiv.org/abs/2505.05494" target="_blank" rel="noopener">arXiv:2505.05494 ↗</a></div>
-        </article>
-        <article class="card">
-          <div class="when">Apr 2018 — May 2018</div>
-          <h3>Speaker · TEDEd Club</h3>
-          <p>Gave the talk “The Actual Matter with Antimatter”, which was nominated for best talk.</p>
-        </article>
-      </div>
+      </ul>
     </section>
   </main>
 
-  <footer class="footer" data-bg="hand">
-    <h2>Let’s connect.</h2>
-    <a class="btn" href="https://www.linkedin.com/in/avanija-menon/" target="_blank" rel="noopener">linkedin.com/in/avanija-menon ↗</a>
-    <p class="small">© 2026 Avanija Menon</p>
-  </footer>
+  <footer class="site-foot">© 2026 Avanija Menon</footer>
 
+  <script src="books/config.js"></script>
   <script>
-    // Crossfade the fixed ASCII backdrop to match whichever section fills the middle of the screen.
-    const layers = document.querySelectorAll('.bg-layer');
-    const show = (name) => layers.forEach(l => l.classList.toggle('is-active', l.dataset.bg === name));
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) show(e.target.dataset.bg); });
-    }, { rootMargin: '-45% 0px -45% 0px' });
-    document.querySelectorAll('[data-bg]:not(.bg-layer)').forEach(s => io.observe(s));
-
-    // Highlight the tab for the section currently on screen.
-    const tabs = document.querySelectorAll('.tab');
-    const tabIo = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (!e.isIntersecting) return;
-        tabs.forEach(t => t.classList.toggle('is-active', t.getAttribute('href') === '#' + e.target.id));
-      });
-    }, { rootMargin: '-45% 0px -45% 0px' });
-    document.querySelectorAll('header.hero, main .section').forEach(s => tabIo.observe(s));
+    // "Reading" row: whatever is on the Currently reading shelf (newest first).
+    (async () => {
+      const cfg = window.BOOKSHELF_CONFIG || {};
+      if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) return;
+      try {
+        const url = `${cfg.supabaseUrl}/rest/v1/books?select=title,author&shelf=eq.reading&order=created_at.desc&limit=1`;
+        const res = await fetch(url, { headers: { apikey: cfg.supabaseAnonKey } });
+        const [book] = await res.json();
+        if (!book) return;
+        const row = document.getElementById('recent-reading');
+        row.querySelector('.what').textContent = book.title;
+        row.querySelector('.meta').textContent = book.author || '';
+        row.hidden = false;
+      } catch { /* leave the row hidden */ }
+    })();
   </script>
 </body>
 </html>
