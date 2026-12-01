@@ -222,3 +222,6 @@ a.card:hover { background: rgba(20, 23, 34, 0.6); transform: translateY(-3px); }
   .row .thumb { width: 100%; }
   .row-links { flex-direction: row; align-items: center; gap: 1.25rem; }
 }
+
+/* Keep the fixed art layer above any body background a browser or extension forces on. */
+body { isolation: isolate; }
