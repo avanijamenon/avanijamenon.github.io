@@ -225,3 +225,17 @@ a.card:hover { background: rgba(20, 23, 34, 0.6); transform: translateY(-3px); }
 
 /* Keep the fixed art layer above any body background a browser or extension forces on. */
 body { isolation: isolate; }
+
+/* ---------- research: rows on glass so text stays readable over the bright flare ---------- */
+.rows.panels { display: grid; gap: 1rem; }
+.rows.panels .row {
+  padding: 1.5rem; border-bottom: none; border-radius: 16px;
+  background: rgba(8, 10, 16, 0.62);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+
+/* ---------- 404 ---------- */
+.not-found { min-height: calc(100vh - 140px); display: flex; flex-direction: column; justify-content: center; }
+.not-found .code { font-family: var(--mono); color: var(--accent); margin: 0 0 1rem; }
+.not-found h1 { font-size: clamp(2.25rem, 6vw, 4rem); font-weight: 500; letter-spacing: -0.02em; max-width: 16ch; }
+.not-found h1 + p { color: #c9ccd8; font-size: 1.1rem; margin: 1.25rem 0 2rem; }
