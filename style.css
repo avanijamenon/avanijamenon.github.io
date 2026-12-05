@@ -187,7 +187,7 @@ a.card:hover { background: rgba(20, 23, 34, 0.6); transform: translateY(-3px); }
     radial-gradient(ellipse at 70% 40%, transparent 0%, rgba(5, 6, 10, 0.35) 55%, rgba(5, 6, 10, 0.85) 100%),
     linear-gradient(90deg, rgba(5, 6, 10, 0.7) 0%, rgba(5, 6, 10, 0.35) 60%, rgba(5, 6, 10, 0.2) 100%);
 }
-.page .row p, .page .row h3 { text-shadow: 0 2px 16px rgba(0, 0, 0, 0.7); }
+.page .row p, .page .row h2 { text-shadow: 0 2px 16px rgba(0, 0, 0, 0.7); }
 .page { max-width: 1000px; margin: 0 auto; padding: 3rem clamp(1.25rem, 5vw, 4rem) 5rem; }
 .page-head { margin-bottom: 2.5rem; }
 .page-head h1 { font-size: clamp(2.5rem, 6vw, 3.75rem); }
@@ -204,8 +204,8 @@ a.card:hover { background: rgba(20, 23, 34, 0.6); transform: translateY(-3px); }
   width: 190px; aspect-ratio: 16 / 10; object-fit: cover; display: block;
   border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.18); background: #14161f;
 }
-.row h3 { font-size: 1.3rem; font-weight: 600; letter-spacing: -0.01em; }
-.row h3 .year { font-weight: 400; color: var(--muted); font-size: 1.05rem; margin-left: 0.6rem; letter-spacing: 0; }
+.row h2 { font-size: 1.3rem; font-weight: 600; letter-spacing: -0.01em; }
+.row h2 .year { font-weight: 400; color: var(--muted); font-size: 1.05rem; margin-left: 0.6rem; letter-spacing: 0; }
 .row p { color: #c9ccd8; margin: 0.4rem 0 0; }
 .row .venue { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem; }
 .row-links { display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem; }

@@ -508,3 +508,5 @@ main { padding-top: 0; }
 
 /* Keep the fixed art layer above any body background a browser or extension forces on. */
 body { isolation: isolate; }
+
+.books-intro { color: var(--muted); margin: 10px 0 0; max-width: 52ch; }
