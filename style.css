@@ -270,3 +270,20 @@ body { isolation: isolate; }
 .row a.thumb-link { display: block; border-radius: 8px; }
 .row h2 a { text-decoration: none; color: inherit; transition: color .2s; }
 .row h2 a:hover { color: var(--accent); }
+.shots.figs { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); }
+.shots.figs.single { grid-template-columns: 1fr; }
+.shots.figs img { background: #fff; padding: 6px; }
+.shots.figs.single img[src$="llm-1.jpg"] { max-width: 620px; }
+.demo-section a { color: var(--text); text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.demo-section a:hover { color: var(--accent); }
+
+/* Whole project row opens its demo page */
+.rows.linked .row { position: relative; border-radius: 10px; transition: background .2s; }
+.rows.linked .row:hover { background: rgba(255, 255, 255, 0.04); }
+.rows.linked .row h2 a { text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.6); text-underline-offset: 5px; text-decoration-thickness: 1.5px; }
+.rows.linked .row h2 a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.rows.linked .row:hover h2 a { color: var(--accent); text-decoration-color: var(--accent); }
+.rows.linked .row:hover .thumb { border-color: rgba(255, 138, 61, 0.6); }
+.rows.linked .row { grid-template-columns: 190px minmax(0, 1fr); }
+@media (max-width: 760px) { .rows.linked .row { grid-template-columns: 1fr; } }
+.rows.linked .row { padding-left: 1rem; padding-right: 1rem; margin: 0 -1rem; }

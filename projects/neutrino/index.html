@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neutrino event classification — Avanija Menon</title>
+  <meta name="description" content="A multi-view CNN that classifies neutrino events from detector images in a NOvA-like oscillation experiment: 0.85 accuracy on event type and 0.894 on flavour. By Avanija Menon.">
+  <link rel="canonical" href="https://avanijamenon.github.io/projects/neutrino/">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+  <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png?v=2">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Avanija Menon">
+  <meta property="og:title" content="Neutrino event classification — Avanija Menon">
+  <meta property="og:description" content="A multi-view CNN that classifies neutrino events from detector images in a NOvA-like oscillation experiment: 0.85 accuracy on event type and 0.894 on flavour. By Avanija Menon.">
+  <meta property="og:url" content="https://avanijamenon.github.io/projects/neutrino/">
+  <meta property="og:image" content="https://avanijamenon.github.io/assets/demos/neutrino-1.jpg">
+  <meta property="og:image:alt" content="Detector track images of neutrino interactions">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#05060a">
+  <meta name="color-scheme" content="dark">
+  <meta name="darkreader-lock">
+  <link rel="preload" href="../../assets/fonts/aurelia.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../style.css?v=6">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Neutrino event classification",
+  "description": "A multi-view CNN that classifies neutrino events from detector images in a NOvA-like oscillation experiment: 0.85 accuracy on event type and 0.894 on flavour. By Avanija Menon.",
+  "url": "https://avanijamenon.github.io/projects/neutrino/",
+  "author": {
+    "@type": "Person",
+    "name": "Avanija Menon",
+    "url": "https://avanijamenon.github.io/"
+  },
+  "image": "https://avanijamenon.github.io/assets/demos/neutrino-1.jpg"
+}
+  </script>
+</head>
+<body>
+  <div class="page-bg" style="background-image: url('../../assets/glow.jpg')" aria-hidden="true"></div>
+
+  <nav class="nav">
+    <a href="../../" class="nav-logo" aria-label="Home">am<span class="blink">_</span></a>
+    <div class="tabs" role="navigation" aria-label="Pages">
+      <a class="tab is-active" href="../">Projects</a>
+      <a class="tab" href="../../research/">Research</a>
+      <a class="tab" href="../../books/">Books</a>
+    </div>
+    <a class="nav-ext" href="https://www.linkedin.com/in/avanija-menon/" target="_blank" rel="noopener">LinkedIn ↗</a>
+  </nav>
+
+  <main class="page demo">
+    <a class="back" href="../">← All projects</a>
+    <header>
+      <div class="demo-head">
+        <h1>Neutrino event classification</h1>
+      </div>
+      <p class="lede">A multi-view convolutional network that classifies neutrino interactions from detector images in a NOvA-like oscillation experiment: 0.85 accuracy on event type and 0.894 on flavour.</p>
+
+    </header>
+
+
+
+    <section class="demo-section">
+      <h2>The problem</h2>
+      <p>In a long-baseline neutrino experiment like NOvA, a beam of neutrinos travels hundreds of kilometres and a small fraction interact in a detector, leaving tracks of light. To study how neutrinos change flavour along the way, every interaction has to be sorted: which kind of neutrino it was, and how it hit the nucleus. Doing that by hand, or with hand-tuned rules, is slow.</p>
+    </section>
+    <section class="demo-section">
+      <h2>The data</h2>
+      <p>Each event is a pair of detector images: a top view and a side view of the tracks. A quasi-elastic (QE) event is clean, usually one long track; a deep inelastic scattering (DIS) event is a messy spray. Muon neutrinos leave a long, straight muon track, while electron neutrinos leave a short, fuzzy shower.</p>
+      <ul class="shots figs single">
+        <li><figure>
+          <img src="../../assets/demos/neutrino-1.jpg" alt="Three detector track images for quasi-elastic, resonant and deep inelastic scattering interactions" loading="lazy">
+          <figcaption><b>Interaction types</b>QE, resonant and DIS interactions in the detector.</figcaption>
+        </figure></li>
+        <li><figure>
+          <img src="../../assets/demos/neutrino-2.jpg" alt="Three detector track images for charged-current muon, electron and tau neutrino interactions" loading="lazy">
+          <figcaption><b>Neutrino flavours</b>Charged-current muon, electron and tau neutrino events.</figcaption>
+        </figure></li>
+      </ul>
+    </section>
+    <section class="demo-section">
+      <h2>The model</h2>
+      <p>A multi-view convolutional network: each view goes through its own stack of convolution, pooling and dropout layers, and the two are joined before the dense layers that make the prediction. It beat an Inception-style network with far more parameters, and early stopping kept it from overfitting.</p>
+      <ul class="shots figs single">
+        <li><figure>
+          <img src="../../assets/demos/neutrino-3.jpg" alt="Layer diagram of the multi-view CNN: input layers, convolution, max pooling and dropout blocks, concatenation, flatten and dense layers" loading="lazy">
+          <figcaption><b>Multi-view CNN</b>Two convolutional branches, one per detector view, concatenated before classification.</figcaption>
+        </figure></li>
+      </ul>
+    </section>
+    <section class="demo-section">
+      <h2>Results</h2>
+      <ul class="points">
+        <li><strong>Muon neutrino classifier:</strong> 0.85 accuracy, F1 0.80, ROC AUC 0.88.</li>
+        <li><strong>Stress tests:</strong> retrained and tested on balanced QE and DIS events, QE only, and high and low energy neutrinos and muons, to see which event properties the classifier depends on. It struggled most with high-energy neutrinos.</li>
+        <li><strong>Extensions:</strong> a deeper network to estimate neutrino energy (mean absolute error 6.23), and a classifier for neutrino flavour (0.894 accuracy).</li>
+      </ul>
+      <ul class="shots figs">
+        <li><figure>
+          <img src="../../assets/demos/neutrino-4.jpg" alt="ROC curve for the multi-view CNN with an area under the curve of 0.88" loading="lazy">
+          <figcaption><b>ROC curve</b>The muon neutrino classifier on held-out events.</figcaption>
+        </figure></li>
+        <li><figure>
+          <img src="../../assets/demos/neutrino-5.jpg" alt="Bar chart of F1 scores for balanced QE and DIS events, QE only, high energy neutrinos, high energy muons and low energy muons" loading="lazy">
+          <figcaption><b>F1 across datasets</b>Performance on each of the test sets.</figcaption>
+        </figure></li>
+        <li><figure>
+          <img src="../../assets/demos/neutrino-6.jpg" alt="Overlaid precision-recall curves for the different datasets" loading="lazy">
+          <figcaption><b>Precision and recall</b>Precision-recall curves for the different test sets.</figcaption>
+        </figure></li>
+        <li><figure>
+          <img src="../../assets/demos/neutrino-7.jpg" alt="Line chart of mean absolute error decreasing over training epochs" loading="lazy">
+          <figcaption><b>Energy estimation</b>Mean absolute error falling as the energy model trains.</figcaption>
+        </figure></li>
+      </ul>
+    </section>
+    <section class="demo-section">
+      <h2>Built with</h2>
+      <p>Python, TensorFlow and Keras, scikit-learn and HDF5 data from a NOvA-like simulation.</p>
+    </section>
+  </main>
+
+  <footer class="site-foot">© 2026 Avanija Menon</footer>
+</body>
+</html>

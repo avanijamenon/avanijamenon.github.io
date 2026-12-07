@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LLM pipeline for asset-level databases — Avanija Menon</title>
+  <meta name="description" content="An automated LLM pipeline that extracts, cleans and validates asset-level environmental data from SEC filings, with IRZ-CoT prompting and retrieval-augmented validation. By Avanija Menon.">
+  <link rel="canonical" href="https://avanijamenon.github.io/projects/llm-pipeline/">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+  <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png?v=2">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Avanija Menon">
+  <meta property="og:title" content="LLM pipeline for asset-level databases — Avanija Menon">
+  <meta property="og:description" content="An automated LLM pipeline that extracts, cleans and validates asset-level environmental data from SEC filings, with IRZ-CoT prompting and retrieval-augmented validation. By Avanija Menon.">
+  <meta property="og:url" content="https://avanijamenon.github.io/projects/llm-pipeline/">
+  <meta property="og:image" content="https://avanijamenon.github.io/assets/demos/llm-2.jpg">
+  <meta property="og:image:alt" content="Pipeline diagram for asset-level database creation">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#05060a">
+  <meta name="color-scheme" content="dark">
+  <meta name="darkreader-lock">
+  <link rel="preload" href="../../assets/fonts/aurelia.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../style.css?v=6">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "name": "LLM pipeline for asset-level databases",
+  "description": "An automated LLM pipeline that extracts, cleans and validates asset-level environmental data from SEC filings, with IRZ-CoT prompting and retrieval-augmented validation. By Avanija Menon.",
+  "url": "https://avanijamenon.github.io/projects/llm-pipeline/",
+  "author": {
+    "@type": "Person",
+    "name": "Avanija Menon",
+    "url": "https://avanijamenon.github.io/"
+  },
+  "image": "https://avanijamenon.github.io/assets/demos/llm-2.jpg"
+}
+  </script>
+</head>
+<body>
+  <div class="page-bg" style="background-image: url('../../assets/glow.jpg')" aria-hidden="true"></div>
+
+  <nav class="nav">
+    <a href="../../" class="nav-logo" aria-label="Home">am<span class="blink">_</span></a>
+    <div class="tabs" role="navigation" aria-label="Pages">
+      <a class="tab is-active" href="../">Projects</a>
+      <a class="tab" href="../../research/">Research</a>
+      <a class="tab" href="../../books/">Books</a>
+    </div>
+    <a class="nav-ext" href="https://www.linkedin.com/in/avanija-menon/" target="_blank" rel="noopener">LinkedIn ↗</a>
+  </nav>
+
+  <main class="page demo">
+    <a class="back" href="../">← All projects</a>
+    <header>
+      <div class="demo-head">
+        <h1>LLM pipeline for asset-level databases</h1>
+      </div>
+      <p class="lede">An automated pipeline that reads company filings and builds clean, validated databases of physical assets, to help assess deforestation impact. IRZ-CoT prompting lifts F1 by 11.9%, and retrieval-augmented validation adds 12.5% coverage.</p>
+      <div class="hero-links">
+        <a class="btn" href="https://arxiv.org/abs/2505.05494" target="_blank" rel="noopener">Read the paper ↗</a>
+      </div>
+    </header>
+
+
+
+    <section class="demo-section">
+      <h2>Why it matters</h2>
+      <p>The EU Deforestation Regulation asks companies to show that their products don't contribute to deforestation. That needs data on individual physical assets (mines, wells, plants) and who owns them, where they are and what they produce. Existing databases mostly hold company-level financial figures, and building asset-level ones is slow manual work.</p>
+    </section>
+    <section class="demo-section">
+      <h2>What I built</h2>
+      <p>An end-to-end pipeline that reads companies' annual 10-K filings from SEC EDGAR, pulls out every physical asset with its owner, commodity and country, and turns them into a clean, validated database. It was applied to companies in mining, oil &amp; gas and utilities, the sectors with the highest deforestation risk.</p>
+      <ul class="shots figs single">
+        <li><figure>
+          <img src="../../assets/demos/llm-1.jpg" alt="Pipeline diagram: pre-database creation from company filings, an initial cleaning process, post-database cleaning with LLM and human review, then LSEG validation and retrieval-augmented validation" loading="lazy">
+          <figcaption><b>The pipeline</b>Filings are fetched and chunked, entities are extracted by an LLM, the raw database is cleaned in three stages, then checked in two validation steps. A table-parsing module was added to catch assets listed in tables.</figcaption>
+        </figure></li>
+      </ul>
+    </section>
+    <section class="demo-section">
+      <h2>How it works</h2>
+      <ul class="points">
+        <li><strong>Model choice.</strong> Three 4-bit quantised open models (Mistral-7B, Llama 3 and Gemma 2) were compared with each other and with a BERT named-entity model. Gemma 2 scored best and was used for the rest of the pipeline.</li>
+        <li><strong>IRZ-CoT prompting.</strong> A new prompting method combining instructions, a domain role and zero-shot chain-of-thought. Against nine other techniques it gave the best balance of accuracy and speed, lifting F1 by 11.9% over plain zero-shot prompting.</li>
+        <li><strong>Three-step cleaning.</strong> Standardising names and characters, merging near-duplicate assets with statistical similarity, then an LLM pass checked against Wikipedia, with a human review at the end.</li>
+        <li><strong>Two-step validation.</strong> Results are matched against LSEG's asset database (Hits@5 and string similarity). Retrieval-Augmented Validation then searches the web, ranks snippets with BM25 and has an LLM confirm each asset, adding 12.5% validation coverage on average.</li>
+      </ul>
+    </section>
+    <section class="demo-section">
+      <h2>Results</h2>
+      <ul class="shots figs">
+        <li><figure>
+          <img src="../../assets/demos/llm-2.jpg" alt="Bar chart comparing ten prompt engineering techniques on cosine similarity, Jaccard similarity, precision, recall and F1" loading="lazy">
+          <figcaption><b>Prompting techniques compared</b>IRZ-CoT reached the highest precision and recall of the ten techniques tested.</figcaption>
+        </figure></li>
+        <li><figure>
+          <img src="../../assets/demos/llm-3.jpg" alt="Bar chart of validation coverage per company before and after adding table parsing" loading="lazy">
+          <figcaption><b>Parsing tables</b>Treating HTML tables as structured data raised coverage sharply, especially in oil &amp; gas, where most assets sit in tables.</figcaption>
+        </figure></li>
+        <li><figure>
+          <img src="../../assets/demos/llm-4.jpg" alt="Dashboard for Alcoa showing the count of assets by commodity" loading="lazy">
+          <figcaption><b>Company dashboards</b>Each company's database is browsable in a dashboard, here Alcoa's assets by commodity.</figcaption>
+        </figure></li>
+        <li><figure>
+          <img src="../../assets/demos/llm-5.jpg" alt="Dashboard charts of Alcoa's assets by country and a pie chart of commodity share" loading="lazy">
+          <figcaption><b>Where the assets are</b>The same dashboard breaks assets down by country and commodity share.</figcaption>
+        </figure></li>
+      </ul>
+    </section>
+    <section class="demo-section">
+      <h2>The paper</h2>
+      <p>Avanija Menon and Ovidiu Serban, <a href="https://arxiv.org/abs/2505.05494" target="_blank" rel="noopener">An Automated LLM-based Pipeline for Asset-Level Database Creation to Assess Deforestation Impact</a>, arXiv:2505.05494, 2025. Imperial College London.</p>
+    </section>
+  </main>
+
+  <footer class="site-foot">© 2026 Avanija Menon</footer>
+</body>
+</html>
