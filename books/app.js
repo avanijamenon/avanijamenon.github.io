@@ -127,8 +127,37 @@
     return null;
   }
 
+  // Genres are specific on purpose: "Non-fiction" alone is too broad to be useful.
+  // Order matters: the first rule that matches wins.
+  const GENRE_RULES = [
+    // fiction
+    [/science fiction|sci-fi|dystopia|space opera|time travel|cyberpunk/, "Sci-Fi"],
+    [/fantasy|magic|dragons|fairy tales/, "Fantasy"],
+    [/thriller|mystery|mysteries|detective|crime|suspense/, "Thriller"],
+    [/romance|love stories/, "Romance"],
+    [/horror|ghost stories/, "Horror"],
+    [/historical fiction/, "Historical fiction"],
+    [/classics|classic literature/, "Classics"],
+    [/poetry/, "Poetry"],
+    [/\bfiction|novels?\b|short stories/, "Literary fiction"],
+    // non-fiction
+    [/artificial intelligence|machine learning|neural networks|computers|computer science|internet|software/, "AI"],
+    [/memoir|autobiograph|biograph/, "Memoir"],
+    [/psycholog|neuroscien|brain|behavio|health|medicine|wellness|mind & body|mind and body|mindfulness/, "Mind and body"],
+    [/business|economics|finance|money|investing|management|entrepreneur|leadership/, "Business and money"],
+    [/creativ|\bart\b|arts|design|music|writing/, "Creativity"],
+    [/philosophy|religion|spirituality|ethics|buddhism|stoic/, "Philosophy"],
+    [/history|historical/, "History"],
+    [/physics|science|mathematics|astronomy|biology|chemistry|nature|evolution|climate/, "Science"],
+    [/politics|society|sociology|social|anthropology|future|civilization|culture/, "Society"],
+    [/self-help|self help|success|habits?\b|productivity|personal growth/, "Self-help"],
+  ];
+  // Suggested in the genre boxes, alongside any genres already on the shelf.
+  const BASE_GENRES = [...new Set(GENRE_RULES.map(([, g]) => g))];
+
   // ── rendering ───────────────────────────────────────
   const genres = () => [...new Set(books.map((b) => b.genre || "Other"))].sort();
+  const genreOptions = () => [...new Set([...genres(), ...BASE_GENRES])].filter((g) => g !== "Other").sort();
 
   function sorted(list) {
     const by = {
@@ -201,7 +230,7 @@
     $("#shelves").innerHTML = `
       <div class="bookcase"><div class="case-inner">${html}</div></div>
       <div class="detail" id="detail"><div class="inner"></div></div>`;
-    $("#genreList").innerHTML = genres().map((g) => `<option value="${esc(g)}">`).join("");
+    $("#genreList").innerHTML = genreOptions().map((g) => `<option value="${esc(g)}">`).join("");
     renderStats();
     if (openId) showDetail(openId, false);
   }
@@ -584,18 +613,10 @@
   }
 
   function guessGenre(subjects) {
-    const s = subjects.join(" ").toLowerCase();
-    const rules = [
-      [/science fiction|sci-fi|space/, "Sci-Fi"], [/fantasy|magic|dragons/, "Fantasy"],
-      [/romance|love stories/, "Romance"], [/mystery|thriller|detective|crime/, "Mystery"],
-      [/horror/, "Horror"], [/memoir|autobiography|biography/, "Memoir"],
-      [/history/, "History"], [/psychology|behavior/, "Psychology"],
-      [/self-help|success|habit/, "Self-help"], [/design|art|creativ/, "Design"],
-      [/business|economics|management/, "Business"], [/poetry/, "Poetry"],
-      [/fiction|novel/, "Fiction"],
-    ];
-    for (const [re, g] of rules) if (re.test(s)) return g;
-    return "Non-fiction";
+    // "non-fiction" contains "fiction", so take it out before matching
+    const s = subjects.join(" | ").toLowerCase().replace(/non-?fiction/g, " ");
+    for (const [re, g] of GENRE_RULES) if (re.test(s)) return g;
+    return "";
   }
 
   // ── sign in (Supabase magic link) ───────────────────
