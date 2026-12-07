@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Concord — Avanija Menon</title>
+  <meta name="description" content="Concord warns AI coding sessions, while they work, when they duplicate or clash with a teammate's work. Only short work cards leave a session, never the conversation.">
+  <link rel="canonical" href="https://avanijamenon.github.io/projects/concord/">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+  <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png?v=2">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Avanija Menon">
+  <meta property="og:title" content="Concord — Avanija Menon">
+  <meta property="og:description" content="Concord warns AI coding sessions, while they work, when they duplicate or clash with a teammate's work. Only short work cards leave a session, never the conversation.">
+  <meta property="og:url" content="https://avanijamenon.github.io/projects/concord/">
+  <meta property="og:image" content="https://avanijamenon.github.io/assets/demos/concord-1.jpg">
+  <meta property="og:image:alt" content="Concord demo: a pull request comment saying the work duplicates a teammate's">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#05060a">
+  <meta name="color-scheme" content="dark">
+  <meta name="darkreader-lock">
+  <link rel="preload" href="../../assets/fonts/aurelia.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../style.css?v=5">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Concord",
+  "description": "Concord warns AI coding sessions, while they work, when they duplicate or clash with a teammate's work. Only short work cards leave a session, never the conversation.",
+  "url": "https://avanijamenon.github.io/projects/concord/",
+  "applicationCategory": "DeveloperApplication",
+  "author": {
+    "@type": "Person",
+    "name": "Avanija Menon",
+    "url": "https://avanijamenon.github.io/"
+  },
+  "image": "https://avanijamenon.github.io/assets/demos/concord-1.jpg"
+}
+  </script>
+</head>
+<body>
+  <div class="page-bg" style="background-image: url('../../assets/glow.jpg')" aria-hidden="true"></div>
+
+  <nav class="nav">
+    <a href="../../" class="nav-logo" aria-label="Home">am<span class="blink">_</span></a>
+    <div class="tabs" role="navigation" aria-label="Pages">
+      <a class="tab is-active" href="../">Projects</a>
+      <a class="tab" href="../../research/">Research</a>
+      <a class="tab" href="../../books/">Books</a>
+    </div>
+    <a class="nav-ext" href="https://www.linkedin.com/in/avanija-menon/" target="_blank" rel="noopener">LinkedIn ↗</a>
+  </nav>
+
+  <main class="page demo">
+    <a class="back" href="../">← All projects</a>
+    <header>
+      <div class="demo-head">
+        <h1>Concord</h1>
+      </div>
+      <p class="lede">A shared project base that warns AI coding sessions, while they work, when they duplicate or clash with a teammate's work. Only short work cards leave a session, never the conversation.</p>
+      <div class="hero-links">
+        <a class="btn" href="https://github.com/avanijamenon/concord" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </header>
+
+    <div class="demo-video">
+      <video src="../../assets/demos/concord.mp4" poster="../../assets/demos/concord-poster.jpg" controls playsinline preload="metadata" aria-label="Concord demo video: Ben's Claude Code session hears that Ana is already building the same feature, then that she merged it"></video>
+    </div>
+
+    <section class="demo-section">
+      <h2>The problem</h2>
+      <p>Teams now run several AI coding sessions at once, and each one only knows about its own conversation. Two people can spend a day building the same feature, or one can quietly rename something another is relying on, and nobody finds out until code review.</p>
+    </section>
+    <section class="demo-section">
+      <h2>What Concord does</h2>
+      <p>Each session keeps a short work card: what it is trying to do, which files and areas it touches, and any shared contracts it changes. Concord compares cards across the team as they change and tells a session, while it is still working, when its work duplicates, contradicts or depends on someone else's.</p>
+      <ul class="shots wide">
+        <li><figure>
+          <img src="../../assets/demos/concord-1.jpg" alt="A pull request where a teammate comments that the work duplicates a spreadsheet export she merged that morning, next to a day of Ben's commits" loading="lazy">
+          <figcaption><b>Without Concord</b>Ben spends the day on a CSV export and only learns at review that Ana merged a spreadsheet export that morning.</figcaption>
+        </figure></li>
+        <li><figure>
+          <img src="../../assets/demos/concord-2.jpg" alt="A Claude Code terminal showing a Concord DECISION alert that Ana is already building a spreadsheet download, with options to extend her version or build a separate one" loading="lazy">
+          <figcaption><b>With Concord</b>As soon as Ben asks for a CSV export, his Claude Code session hears that Ana is already building a spreadsheet download and offers to extend her work instead.</figcaption>
+        </figure></li>
+        <li><figure>
+          <img src="../../assets/demos/concord-3.jpg" alt="A Claude Code terminal showing a Concord alert that Ana merged similar work, and the session adding CSV on top of it" loading="lazy">
+          <figcaption><b>When the work lands</b>Once Ana's pull request merges, Ben's session is told straight away and adds CSV as a format on top of her export: one route, no second serializer.</figcaption>
+        </figure></li>
+      </ul>
+    </section>
+    <section class="demo-section">
+      <h2>How it works</h2>
+      <ul class="points">
+        <li><strong>Work cards, not transcripts.</strong> The session's own agent writes its card through Concord's MCP tools, prompted by Claude Code hooks. Only that short card leaves the machine; the conversation never does.</li>
+        <li><strong>Matching.</strong> The server retrieves similar cards, judges the relationship and routes an alert. Contract changes are checked first (a removed or replaced interface is a conflict, a rename is a dependency), then goal similarity from local embeddings plus file and area overlap.</li>
+        <li><strong>Project memory.</strong> A GitHub App records merged pull requests and reverts, so a session also hears when its work overlaps something that has already shipped.</li>
+        <li><strong>Fails open.</strong> If the server can't be reached, sessions carry on as normal.</li>
+        <li><strong>Measured.</strong> A labelled evaluation set checks alert precision and recall, and CI fails if either drops below 90%.</li>
+      </ul>
+    </section>
+    <section class="demo-section">
+      <h2>Privacy</h2>
+      <p>Chats stay private; work is shared. <code>concord open</code> shows everything Concord holds about you, and lets you hide or rewrite a card or make a session private, which withdraws the alerts it caused. Leaving a project deletes your sessions, cards and devices.</p>
+    </section>
+    <section class="demo-section">
+      <h2>Built with</h2>
+      <p>TypeScript, Fastify, Postgres with pgvector, local all-MiniLM-L6-v2 embeddings, Claude Code hooks and an MCP server packaged as a plugin, and a GitHub App. Deploys to Fly.io with a Neon database.</p>
+    </section>
+  </main>
+
+  <footer class="site-foot">© 2026 Avanija Menon</footer>
+</body>
+</html>

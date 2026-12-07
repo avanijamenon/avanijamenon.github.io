@@ -239,3 +239,34 @@ body { isolation: isolate; }
 .not-found .code { font-family: var(--mono); color: var(--accent); margin: 0 0 1rem; }
 .not-found h1 { font-size: clamp(2.25rem, 6vw, 4rem); font-weight: 500; letter-spacing: -0.02em; max-width: 16ch; }
 .not-found h1 + p { color: #c9ccd8; font-size: 1.1rem; margin: 1.25rem 0 2rem; }
+
+/* Project demo pages */
+.demo { max-width: 1000px; }
+.demo .back { display: inline-block; font-family: var(--mono); font-size: 0.8rem; color: var(--muted); text-decoration: none; margin-bottom: 1.5rem; transition: color .2s; }
+.demo .back:hover { color: var(--accent); }
+.demo-head { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1rem; }
+.demo-head img { width: 64px; height: 64px; border-radius: 16px; object-fit: cover; flex: none; }
+.demo-head h1 { font-size: clamp(2.5rem, 6vw, 3.75rem); font-weight: 500; letter-spacing: -0.02em; }
+.demo .lede { color: #d6d9e3; font-size: 1.2rem; max-width: 56ch; margin: 0 0 1.5rem; }
+.demo .hero-links { margin-bottom: 2.5rem; }
+.demo-video { margin: 0 0 4rem; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.14); background: #0b0d14; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55); }
+.demo-video video { display: block; width: 100%; height: auto; }
+.demo-video.portrait { max-width: 340px; margin-left: auto; margin-right: auto; border-radius: 28px; }
+.demo-section { margin: 0 0 4rem; }
+.demo-section h2 { font-size: 1.6rem; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 1rem; }
+.demo-section > p { color: #c9ccd8; max-width: 64ch; margin: 0 0 1rem; }
+.demo-section ul.points { color: #c9ccd8; max-width: 64ch; padding-left: 1.2rem; margin: 0; }
+.demo-section ul.points li { margin: 0 0 0.6rem; }
+.demo-section ul.points strong { color: var(--text); font-weight: 600; }
+.shots { display: grid; gap: 1.5rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.shots.phone { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.shots.wide { grid-template-columns: 1fr; }
+.shots figure { margin: 0; }
+.shots img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.14); background: #14161f; }
+.shots.phone img { border-radius: 18px; }
+.shots figcaption { color: var(--muted); font-size: 0.92rem; margin-top: 0.6rem; line-height: 1.4; }
+.shots figcaption b { display: block; color: var(--text); font-weight: 600; margin-bottom: 0.15rem; }
+.demo .demo-section, .demo .lede, .demo-head h1 { text-shadow: 0 2px 16px rgba(0, 0, 0, 0.7); }
+.row a.thumb-link { display: block; border-radius: 8px; }
+.row h2 a { text-decoration: none; color: inherit; transition: color .2s; }
+.row h2 a:hover { color: var(--accent); }
